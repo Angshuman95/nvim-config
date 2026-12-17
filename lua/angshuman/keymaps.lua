@@ -76,11 +76,15 @@ map('n', 'N', 'Nzzzv', opts)
 map('n', '<C-d>', '<C-d>zz', opts)
 map('n', '<C-u>', '<C-u>zz', opts)
 
+-- very magic search (regex-style, no backslash escaping of ( ) | + ? etc.)
+map({ 'n', 'x', 'o' }, '/', [[/\v]])
+map({ 'n', 'x', 'o' }, '?', [[?\v]])
+
 -- search/replace in whole file
-map('n', '<leader>se', ':%s/')
+map('n', '<leader>se', [[:%s/\v]])
 
 -- replace word under cursor
-map('n', '<leader>sw', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+map('n', '<leader>sw', [[:%s/\v<<C-r><C-w>>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- Others
 map('n', '<C-n>', '<cmd>set invrelativenumber<CR>', opts)
@@ -114,4 +118,4 @@ map('v', 'P', '"_dP', opts)
 map('v', '-', 'g_', opts)
 
 -- search/replace in selection
-map('v', '<leader>se', ':s/')
+map('v', '<leader>se', [[:s/\v]])
